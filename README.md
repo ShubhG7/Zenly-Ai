@@ -1,50 +1,247 @@
-# Welcome to your Expo app 👋
+# Zenly AI - AI Wellness App for Indian Students 🧘‍♀️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Zenly AI** is a mobile-first AI wellness app designed specifically for Indian Gen Z exam aspirants preparing for JEE, NEET, UPSC, and other competitive exams. Built with React Native (Expo), Node.js (Fastify), and PostgreSQL.
 
-## Get started
+## 🌟 Features
 
-1. Install dependencies
+- **🤖 AI Chatbot (Zen)**: Hinglish-speaking AI companion powered by Gemini 1.5 Pro
+- **😊 Mood Tracking**: Daily mood logging with emoji selection and notes
+- **⏱️ Focus Timer**: Pomodoro-style focus sessions with XP rewards
+- **🎯 Gamification**: XP system and day streaks to keep students motivated
+- **📊 Analytics**: Firebase Analytics integration for user engagement tracking
+- **👤 User Profiles**: Track progress, XP, and streaks
 
+## 🛠️ Tech Stack
+
+### Frontend
+- React Native with Expo
+- Expo Router (file-based routing)
+- Zustand (state management)
+- Firebase (Auth & Analytics)
+- Axios (API client)
+
+### Backend
+- Node.js with Fastify
+- PostgreSQL with Prisma ORM
+- Gemini 1.5 Pro API (Google AI)
+- JWT authentication
+
+## 📋 Prerequisites
+
+- Node.js 18+ installed
+- PostgreSQL database
+- Firebase project with Authentication enabled
+- Google Gemini API key
+
+## 🚀 Getting Started
+
+### Backend Setup
+
+1. **Navigate to backend directory**:
+   ```bash
+   cd backend
+   ```
+
+2. **Install dependencies**:
    ```bash
    npm install
    ```
 
-2. Start the app
-
-   ```bash
-   npx expo start
+3. **Set up environment variables**:
+   Create a `.env` file in the `backend` directory:
+   ```env
+   DATABASE_URL="postgresql://username:password@localhost:5432/zenly_ai"
+   JWT_SECRET="your-super-secret-jwt-key-change-this"
+   GEMINI_API_KEY="your-gemini-api-key"
+   PORT=3000
    ```
 
-In the output, you'll find options to open the app in a
+4. **Set up the database**:
+   ```bash
+   npx prisma generate
+   npx prisma migrate dev --name init
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+5. **Start the backend server**:
+   ```bash
+   npm run dev
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   The backend will be running at `http://localhost:3000`
 
-## Get a fresh project
+### Frontend Setup
 
-When you're ready, run:
+1. **Navigate to root directory**:
+   ```bash
+   cd ..
+   ```
 
-```bash
-npm run reset-project
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Configure Firebase**:
+   Update `src/services/firebase.ts` with your Firebase configuration:
+   ```typescript
+   const firebaseConfig = {
+     apiKey: "YOUR_FIREBASE_API_KEY",
+     authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
+     projectId: "YOUR_FIREBASE_PROJECT_ID",
+     // ... other config
+   };
+   ```
+
+4. **Configure API endpoint**:
+   Update `src/services/api.ts` with your backend URL (if different from localhost)
+
+5. **Start the Expo development server**:
+   ```bash
+   npm start
+   ```
+
+6. **Run on device/simulator**:
+   - Press `i` for iOS simulator
+   - Press `a` for Android emulator
+   - Scan QR code with Expo Go app (for physical devices)
+
+## 📱 Project Structure
+
+```
+zenly-ai/
+├── app/                           # Expo Router (file-based routing)
+│   ├── (tabs)/                   # Main tab navigation
+│   │   ├── chat.tsx              # Zen AI Chat interface
+│   │   ├── mood.tsx              # Daily mood tracker
+│   │   ├── focus.tsx             # Pomodoro focus timer
+│   │   └── profile.tsx           # User profile & stats
+│   ├── login.tsx                 # Auth modal
+│   └── _layout.tsx               # Root layout
+│
+├── src/                           # Core application logic
+│   ├── services/
+│   │   ├── api.ts               # Axios HTTP client
+│   │   ├── firebase.ts          # Firebase Auth setup
+│   │   └── analytics.ts         # Firebase Analytics
+│   └── store/                    # State management (Zustand)
+│       ├── useAuthStore.ts      # Authentication state
+│       └── useUserStore.ts      # User data & stats
+│
+├── backend/                       # Node.js backend
+│   ├── src/
+│   │   ├── index.js             # Fastify server entry
+│   │   ├── routes/
+│   │   │   ├── auth.js          # Authentication endpoints
+│   │   │   ├── chat.js          # Chat with Gemini
+│   │   │   ├── mood.js          # Mood logging
+│   │   │   ├── focus.js         # Focus sessions
+│   │   │   └── user.js          # User profile
+│   │   ├── plugins/
+│   │   │   └── prisma.js        # Prisma ORM plugin
+│   │   └── utils/
+│   │       ├── gemini.js        # Gemini API wrapper
+│   │       └── auth.js          # JWT helpers
+│   ├── prisma/
+│   │   └── schema.prisma        # Database schema
+│   └── package.json
+│
+├── components/                    # Reusable UI components
+├── constants/                     # App constants & theme
+├── assets/                        # Images, fonts, etc.
+├── package.json                   # Frontend dependencies
+├── README.md                      # This file
+├── SETUP.md                       # Detailed setup guide
+└── QUICKSTART.md                  # Quick start guide
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🔑 API Endpoints
 
-## Learn more
+### Authentication
+- `POST /auth/signup` - Create new user account
+- `POST /auth/signin` - Sign in existing user
 
-To learn more about developing your project with Expo, look at the following resources:
+### Chat
+- `POST /chat` - Send message to Zen AI (requires auth)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Mood
+- `POST /mood` - Log daily mood (requires auth)
+- `GET /mood/history` - Get mood history (requires auth)
+- `GET /mood/today` - Get today's mood logs (requires auth)
 
-## Join the community
+### Focus
+- `POST /focus/complete` - Complete focus session (requires auth)
+- `GET /focus/history` - Get focus history (requires auth)
 
-Join our community of developers creating universal apps.
+### User
+- `GET /user/me` - Get current user profile (requires auth)
+- `PATCH /user/me` - Update user profile (requires auth)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🎮 User Features
+
+### Zen Chat
+- Hinglish-speaking AI companion
+- Context-aware responses based on user's XP and streak
+- Supportive and motivational tone
+
+### Mood Tracker
+- Log daily mood with 6 emoji options
+- Optional notes for each mood entry
+- View recent mood history
+
+### Focus Timer
+- Pomodoro technique (25 min work, 5 min short break, 15 min long break)
+- Earn XP based on session duration (1 XP per minute)
+- Automatic streak tracking
+- Progress visualization
+
+### Profile & Stats
+- View total XP and current level
+- Track day streaks
+- See recent achievements and activity
+
+## 🔐 Security Notes
+
+- JWT tokens are used for authentication
+- Store tokens securely in AsyncStorage
+- Firebase Authentication for Google Sign-In
+- Environment variables for sensitive data
+
+## 📊 Analytics Events
+
+The app tracks the following events:
+- `login` - User signs in
+- `signup` - New user registration
+- `mood_logged` - Mood entry created
+- `focus_session_completed` - Focus session finished
+- `focus_streak_incremented` - Streak increased
+- `chat_opened` - User opens chat
+- `chat_message_sent` - Message sent to Zen
+- `profile_viewed` - User views profile
+- `xp_milestone` - XP milestone reached
+
+## 🚧 Future Enhancements
+
+- [ ] Push notifications for daily check-ins
+- [ ] Social features (friends, leaderboards)
+- [ ] In-app purchase for premium features
+- [ ] Advanced analytics dashboard
+- [ ] Customizable themes
+- [ ] Offline mode support
+- [ ] Chat history persistence
+- [ ] Integration with study apps
+
+## 📝 License
+
+MIT License - feel free to use this project for your learning and development!
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+## 💬 Support
+
+For questions or support, please open an issue on GitHub.
+
+---
+
+**Built with ❤️ for Indian Students**
